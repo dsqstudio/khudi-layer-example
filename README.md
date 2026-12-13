@@ -81,7 +81,7 @@ When a user installs your layer (`khudi layer add`) or runs diagnostics (`khudi 
 4. Run Khudi's built-in leak check before committing so zero private emails, keys, or names ever ship:
 
 ```bash
-khudi lint --dir stubs --no-state --leak-check
+khudi lint --dir . --leaks-only
 ```
 
 ---
