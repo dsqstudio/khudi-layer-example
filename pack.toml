@@ -1,0 +1,14 @@
+[layer]
+name = "khudi-layer-example"
+version = "0.1.0"
+description = "Official Spacemacs-inspired Khudi layer template: household meals, smart buying pauses, starter stubs, and a read-only Hub UI view."
+
+[requires]
+bins = []
+nix_pkgs = []
+mcp = []
+
+[ui]
+title = "Household Example"
+badge = "Example Layer"
+description = "Pantry-first meal staples, 48-hour buying pause checklist, and starter prompts from khudi-layer-example."
