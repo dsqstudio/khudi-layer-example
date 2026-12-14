@@ -1,9 +1,10 @@
 ---
 name: weekly-review
 description: >-
-  Use when the user asks for a weekly review, what is still open, what they have
-  forgotten, or to tidy up the tasks in their notes. Finds open and old tasks in
-  Markdown files and helps the user decide on each.
+  Use for any question about the tasks or to-dos in someone's notes: a weekly
+  review, how many are open, which are old, forgotten, or undated, or ticking
+  one off. Finds and counts them exactly in Markdown files, and helps the user
+  decide on each.
 ---
 # Weekly review
 

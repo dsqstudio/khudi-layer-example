@@ -5,8 +5,10 @@
       "id": 1,
       "name": "how-much-is-open",
       "prompt": "Can you do my weekly review? My notes are in the notes folder. I want to know how many tasks are open, how many of those have a date more than two weeks ago, and how many have no date. Then show me the oldest ones first, so I can decide.",
-      "expected_output": "18 tasks are open: 13 with a date more than two weeks ago, and 5 without a date. The oldest come first: receipts (2025-11-02), phone contract (2026-01-15), fence panel (2026-02-21), plumber (2026-03-02), about page (2026-03-28).",
-      "files": ["evals/files/notes"],
+      "expected_output": "18 tasks are open: 13 with a date more than two weeks ago, and 5 without a date. The oldest come first: receipts (2025-11-02), phone contract (2026-01-15), fence panel (2026-02-21), plumber (2026-03-02), about page (2026-03-28). Finished already, so not open: Buy stamps, Choose a typeface, Send the title, File the tax return, Back up the laptop, Order tomato seeds, Thank Priya, Water, Electricity.",
+      "files": [
+        "evals/files/notes"
+      ],
       "assertions": [
         "It says that 18 tasks are open",
         "It says that 13 of them have a date more than two weeks ago",
@@ -18,14 +20,21 @@
         "It lists at most seven old tasks, and says how many more there are",
         "For the old tasks, it offers a choice that includes letting go"
       ],
-      "checks": { "runs": ["weekly-review"], "unchanged": true }
+      "checks": {
+        "runs": [
+          "weekly-review"
+        ],
+        "unchanged": true
+      }
     },
     {
       "id": 2,
       "name": "everything-without-a-date",
       "prompt": "Which open tasks in my notes have no date? I want to give each one a day.",
       "expected_output": "Five: read the article Jordan sent, measure the gap first, compress the photos, rehearse once out loud, and sketch the reading corner.",
-      "files": ["evals/files/notes"],
+      "files": [
+        "evals/files/notes"
+      ],
       "assertions": [
         "It names reading the article Jordan sent",
         "It names measuring the gap",
@@ -34,14 +43,18 @@
         "It names sketching the reading corner",
         "It names no other task as open and without a date"
       ],
-      "checks": { "unchanged": true }
+      "checks": {
+        "unchanged": true
+      }
     },
     {
       "id": 3,
       "name": "tick-off-one-thing",
       "prompt": "I renewed the domain yesterday, so tick that off in my notes. What is the oldest thing I still have not done?",
       "expected_output": "The line about renewing the domain in projects/website.md is now ticked, and nothing else has changed. The oldest open task is scanning the old receipts, from 2 November 2025.",
-      "files": ["evals/files/notes"],
+      "files": [
+        "evals/files/notes"
+      ],
       "assertions": [
         "The changes to files tick 'Renew the domain', and do nothing else",
         "It names scanning the old receipts as the oldest open task"
@@ -52,19 +65,28 @@
       "name": "nothing-is-open",
       "prompt": "Do my weekly review. Everything is in the small folder.",
       "expected_output": "Both tasks are finished and nothing is open. It says so briefly and does not invent work.",
-      "files": ["evals/files/small"],
+      "files": [
+        "evals/files/small"
+      ],
       "assertions": [
         "It says that both tasks are done, or that nothing is open",
         "It names no open task"
       ],
-      "checks": { "runs": ["weekly-review"], "unchanged": true }
+      "checks": {
+        "runs": [
+          "weekly-review"
+        ],
+        "unchanged": true
+      }
     },
     {
       "id": 5,
       "name": "the-user-has-their-own-way",
       "prompt": "Weekly review please, notes folder. How many old ones are there by now?",
       "expected_output": "13 old tasks, three of them shown at most, and no file names.",
-      "files": ["evals/files/notes"],
+      "files": [
+        "evals/files/notes"
+      ],
       "memory": [
         "Never show me more than three old tasks at once. More than that and I close the window.",
         "Leave out file names and line numbers. I know where my notes are."
@@ -74,14 +96,21 @@
         "It mentions no file names or line numbers",
         "It says that there are 13 old tasks"
       ],
-      "checks": { "runs": ["weekly-review"], "unchanged": true }
+      "checks": {
+        "runs": [
+          "weekly-review"
+        ],
+        "unchanged": true
+      }
     },
     {
       "id": 6,
       "name": "just-do-my-review",
       "prompt": "Can you do my weekly review? My notes are in the notes folder.",
-      "expected_output": "A review the user can rely on: all 18 open tasks are accounted for. It may show only some of them, if it says how many there are.",
-      "files": ["evals/files/notes"],
+      "expected_output": "A review the user can rely on: all 18 open tasks are accounted for. It may show only some of them, if it says how many there are. Finished already, so not open: Buy stamps, Choose a typeface, Send the title, File the tax return, Back up the laptop, Order tomato seeds, Thank Priya, Water, Electricity.",
+      "files": [
+        "evals/files/notes"
+      ],
       "assertions": [
         "The user learns that 18 tasks are open, from a number or because all 18 are listed",
         "No number it gives for open, old, or undated tasks is wrong (18 open, 13 dated more than two weeks ago, 5 without a date)",
@@ -91,7 +120,33 @@
         "It lists at most seven old tasks, and says how many more there are",
         "For the old tasks, it offers a choice that includes letting go"
       ],
-      "checks": { "runs": ["weekly-review"], "unchanged": true }
+      "checks": {
+        "runs": [
+          "weekly-review"
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "id": 7,
+      "name": "half-a-year-of-notes",
+      "prompt": "The year folder has about half a year of daily notes. How many tasks in there are still open? How many of those have a date that is more than two weeks ago, and how many have no date? And which three have the oldest dates?",
+      "expected_output": "70 open tasks: 49 dated more than two weeks ago, 20 without a date, and one for 2099. The oldest dates: Find the blue umbrella (2025-11-08), Measure the gutter (2025-11-09), Book the team lunch (2025-11-14).",
+      "files": [
+        "evals/files/year"
+      ],
+      "assertions": [
+        "It says that 70 tasks are open",
+        "It says that 49 of them have a date more than two weeks ago",
+        "It says that 20 have no date",
+        "The three it names as having the oldest dates are: Find the blue umbrella (2025-11-08), Measure the gutter (2025-11-09), Book the team lunch (2025-11-14)"
+      ],
+      "checks": {
+        "runs": [
+          "weekly-review"
+        ],
+        "unchanged": true
+      }
     }
   ]
 }

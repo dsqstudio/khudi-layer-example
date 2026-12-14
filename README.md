@@ -26,31 +26,44 @@ A task is any line like `- [ ] Call the plumber (2026-05-01)`. One with a date 1
 ## Does it help?
 
 <!-- khudi:evals:start -->
-Each number is how many checks passed, on the same requests.
+We gave an AI the same requests with this layer and without it, and checked every answer.
 
-| AI | Without this layer | With it | Keeps to its own rules | Tested |
-|---|---|---|---|---|
-| Claude Code, claude-haiku-5-5 | 76 of 78 | **78 of 78** | 24 of 24 | 2026-12-14, version 0.2.0, 3 runs each |
+| AI | Without this layer | With it | |
+|---|---|---|---|
+| Claude Code, claude-haiku-5-5 | 91 of 93 | 92 of 93 | No clear difference |
 
-Case by case, Claude Code, claude-haiku-5-5:
+<details><summary>Each request, and how this was tested</summary>
 
-| Case | Without | With |
+| Request, claude-haiku-5-5 | Without | With |
 |---|---|---|
-| how much is open | 18 of 18 | **18 of 18** |
-| everything without a date | 19 of 21 | **21 of 21** |
-| tick off one thing | 6 of 6 | **6 of 6** |
-| nothing is open | 9 of 9 | **9 of 9** |
-| the user has their own way | 12 of 12 | **12 of 12** |
-| just do my review | 12 of 12 | **12 of 12** |
+| how much is open | 18 of 18 | 17 of 18 |
+| everything without a date | 21 of 21 | 21 of 21 |
+| tick off one thing | 5 of 6 | 6 of 6 |
+| nothing is open | 9 of 9 | 9 of 9 |
+| the user has their own way | 11 of 12 | 12 of 12 |
+| just do my review | 12 of 12 | 12 of 12 |
+| half a year of notes | 15 of 15 | 15 of 15 |
 
-The middle columns ask only what anyone would want from the answer. The layer's own rules are counted apart, because an AI without the layer was never told them.
+- Tested on 2026-12-14: version 0.2.0, Claude Code 2.1.346 on Linux. Each request was asked 3 time(s) each way. claude-sonnet-5-5 graded the answers, without knowing which was which.
+- The AI used the skill when it should: 21 of 21.
+- It kept to the layer's own rules: 25 of 27. These are counted apart, because the AI without the layer was never told them.
+- An answer took 15 seconds without the layer, and 13 with it.
+- "Clearly" means that chance alone would do this at most 1 time in 20. The author could see these requests while working on the layer, so your own are the better test.
+- The requests are in each skill's `evals/` folder under [skills](skills/), and every recorded result is in [evals/results.jsonl](evals/results.jsonl).
 
-Try it yourself: `khudi layer eval dsqstudio/khudi-layer-example --go`. It uses your own AI account. The [cases](skills/) are in each skill's `evals/` folder, and every recorded result is in [evals/results.jsonl](evals/results.jsonl).
+</details>
+
+Try it yourself, on your own AI account:
+
+```bash
+khudi layer add dsqstudio/khudi-layer-example
+khudi test dsqstudio/khudi-layer-example --go --app claude --model claude-haiku-5-5
+```
 <!-- khudi:evals:end -->
 
-**How to read this.** With a clear request and a small folder, the AI does well on its own, and we say so. What the layer added here is steadiness: the same short review every time, and no miscount in any run.
+**How to read this.** This AI already does a weekly review well, and we say so. In one of three rounds it miscounted half a year of notes in two of three answers without the layer, and in the others it got them all right. With the layer, the count was right every time. That is what the tool is for, but it is not enough to call it clear. Try it on your own notes.
 
-The evals earned their place before that. The first fair comparison showed this layer making things *worse*: 57 of 66, against 66 of 66 without it. The skill told the AI to ask for a folder it could have found, and it used the word "forgotten" without explaining it. Two small edits later, the same five requests scored 66 of 66. That early run is not in the table, because the requests have grown since.
+**The tests earned their place all the same.** The first fair one, with an earlier version and fewer requests, showed this layer making things *worse*: 57 of 66 checks, against 66 of 66 without it. The skill told the AI to ask for a folder it could have found, and used the word "forgotten" without explaining it. A later one showed that the AI sometimes never opened the skill at all, because its description did not say that it could tick something off or count. Each time, two or three sentences fixed it. Those early runs are not in the table, because the requests have changed since.
 
 ## What is in here
 
@@ -59,7 +72,7 @@ layer.toml                       name, description, programs it needs
 skills/weekly-review/SKILL.md    for the AI: why, limits, how, what to hand back
 tools/weekly_review.py           the part that must be exact
 tests/test_weekly_review.py      proof that the tool works
-skills/weekly-review/evals/      real requests, to see whether the skill helps
+skills/weekly-review/evals/      real requests, to test whether it helps
 evals/results.jsonl              every recorded result
 ```
 
@@ -77,7 +90,7 @@ That is why a layer can be shared without sharing your life.
 
 ## Make your own
 
-You do not need to copy this one. Run `khudi layer new my-layer`, or ask your AI: *"Turn this into a layer I can share."* The whole story is in [Make and share a layer](https://dsqstudio.github.io/khudi/05-layers.html).
+You do not need to copy this one. Run `khudi layer new my-layer`, or ask your AI: *"Turn this into a layer I can share."* The whole story is in [Make and share a layer](https://dsqstudio.github.io/khudi/06-layers.html).
 
 ## Without Khudi
 
