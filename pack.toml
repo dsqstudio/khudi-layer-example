@@ -1,14 +1,8 @@
 [layer]
-name = "khudi-layer-example"
+name = "weekly-review"
 version = "0.1.0"
-description = "Official Spacemacs-inspired Khudi layer template: household meals, smart buying pauses, starter stubs, and a read-only Hub UI view."
+description = "Compartmentalised weekly review layer combining a focused skill with a deterministic Markdown task CLI."
+author = "dsq.studio"
 
 [requires]
-bins = []
-nix_pkgs = []
-mcp = []
-
-[ui]
-title = "Household Example"
-badge = "Example Layer"
-description = "Pantry-first meal staples, 48-hour buying pause checklist, and starter prompts from khudi-layer-example."
+bins = ["python3"]
