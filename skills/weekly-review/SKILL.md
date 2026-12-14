@@ -1,51 +1,49 @@
 ---
 name: weekly-review
-description: Run a deterministic weekly Markdown review over open action items and stale tasks using the layer's weekly_review.py tool.
+description: >-
+  Use when the user asks for a weekly review, what is still open, what they have
+  forgotten, or to tidy up the tasks in their notes. Finds open and old tasks in
+  Markdown files and helps the user decide on each.
 ---
+# Weekly review
 
-# Weekly Review
+## Why this exists
 
-Use this skill when the user asks for a weekly task review, wants to spot stale open checkboxes in Markdown notes, or asks to generate a weekly summary report.
+Tasks do not get lost because people are careless. They get lost because last month's note is closed. A weekly review opens those notes again and asks one kind question about each old task: *is this still yours?*
 
-## State of Mind
+The usual AI mistake is to read a few files, miss the rest, and present a confident list. The other is to hand over forty tasks and call it a review. So the tool does the counting, and you do the thinking.
 
-* **Measure, then talk.** Scan Markdown checkboxes deterministically with the Python tool before summarising or guessing what is overdue.
-* **Dry-run first.** Read-only JSON inspection is the default; never write a summary report to disk until the user explicitly confirms the destination path.
-* **Actionable over exhaustive.** Highlight what is stale and needs a decision (close, reschedule, or delete) rather than dumping every completed task.
+## What must always hold
 
-## Hard Invariants
+- Run the tool first. Never list or count tasks from memory or from reading files yourself.
+- Never change, tick off, or delete a task in the user's notes unless they say so for that task.
+- Do not write a report file until the user agrees on where. `--go` writes it.
+- Show at most seven forgotten tasks at a time, oldest first. Say how many more there are.
+- "Forgotten" means an open task whose own date is 14 or more days old. A task without a date is open, not forgotten: say how many have none.
+- Letting go is a good result. Never sound disappointed.
 
-* **Tool path resolution:** Resolve the script at `${KHUDI_HOME:-$HOME/.khudi}/layers/khudi-layer-example/tools/weekly_review.py` first; fall back to `./tools/weekly_review.py` only when running inside a local checkout of `khudi-layer-example`.
-* **Dry-run by default:** Never pass `--go` on the first run.
-* **Write only on confirmation:** Pass `--go` (and optional `--output <path>`) only after the user confirms writing the Markdown report.
-* **Honour exit codes:**
-  * `0`: scan succeeded (and report written when `--go` is set).
-  * `1`: missing or unreadable target path, or write failure.
-  * `2`: invalid CLI option (for example, bad `--today` date or negative `--stale-days`).
-
-## Workflow
-
-1. Identify the target directory or Markdown file the user wants reviewed (default `.`).
-2. Resolve the tool path and run a read-only JSON scan:
+## How to run it
 
 ```bash
-TOOL="${KHUDI_HOME:-$HOME/.khudi}/layers/khudi-layer-example/tools/weekly_review.py"
-[ -f "$TOOL" ] || TOOL="./tools/weekly_review.py"
-python3 "$TOOL" <target> --format json
+khudi run weekly-review <folder-or-file> --format json
+khudi run weekly-review <folder-or-file> --go --output <file>   # after the user agrees
 ```
 
-3. Present the results using the Consumable Output Contract below.
-4. If the user asks to save a report file, confirm the destination path and run:
+Without Khudi, use `python3 tools/weekly_review.py` from this layer's folder. Ask which folder holds their notes if you do not know. `--stale-days 30` changes what counts as forgotten.
 
-```bash
-python3 "$TOOL" <target> --go --output weekly-review-summary.md
-```
+It exits 0 when it worked, 1 when it could not read or write something, and 2 for a wrong option. On 1 or 2, say what happened. Do not continue with partial results.
 
-## Consumable Output Contract
+## What to hand back
 
-Return labelled bullets with concrete counts and citations:
+> **12 open, 4 forgotten, 9 finished** in 31 notes. 3 open tasks have no date.
+>
+> 1. *Renew the domain*, 29 days old (`home.md:14`)
+> 2. *Send Jordan the draft*, 22 days old (`work/june.md:8`)
+>
+> For each: do it this week, give it a new date, or let it go?
 
-* **Open:** total open `- [ ]` items.
-* **Stale:** open items whose embedded `YYYY-MM-DD` date is at least `--stale-days` (default `14`) old, each citing `file:line`.
-* **Done:** total completed `- [x]` items.
-* **Next actions:** short, concrete choices for the stale items (close, reschedule, or delete), plus an offer to write `weekly-review-summary.md` on confirmation.
+Then go through their answers and make only the changes they gave you.
+
+## If Khudi is installed
+
+Follow the user's rules in `<khudi-context>`: their week may start on Sunday, or they may hate numbered lists. When they correct how this works, log it with `khudi remember`.

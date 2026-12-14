@@ -1,50 +1,45 @@
-# Khudi Layer Example (`weekly-review`)
+# weekly-review
 
-A **Khudi layer** is a compartmentalised folder or git repository bundling `skills/` and deterministic `tools/` so you can isolate a domain (work, research, client delivery, or home admin) and share it across machines and AI harnesses.
+Finds the open and forgotten tasks in your Markdown notes, so your AI can help you decide what to do with each: do it, move it, or let it go.
 
-Built by [dsq.studio](https://dsq.studio) under [MPL-2.0](LICENSE) as a minimal template for [Khudi](https://github.com/dsqstudio/khudi).
+It is also the example layer for [Khudi](https://github.com/dsqstudio/khudi): small enough to read in five minutes, and real enough to use.
 
-## Layout
-
-```text
-khudi-layer-example/
-├── pack.toml                      # Layer metadata and optional [requires] binaries
-├── skills/weekly-review/SKILL.md  # Skill instructions wiring the local tool
-├── tools/weekly_review.py         # Deterministic Python stdlib CLI (dry-run by default)
-└── tests/test_weekly_review.py    # Unit tests verifying tool behaviour
-```
-
-## Install & Remove
+## Install
 
 ```bash
 khudi layer add dsqstudio/khudi-layer-example
-khudi layer list
-khudi layer update dsqstudio/khudi-layer-example
-khudi layer remove dsqstudio/khudi-layer-example
 ```
 
-## Usage
+## Use
 
-Ask your AI: *"Run a weekly review of open and stale tasks in my notes."* Or run the tool directly:
+Ask your AI: *"Do my weekly review."*
+
+Or run the tool yourself. It only looks, until you add `--go`:
 
 ```bash
-python3 tools/weekly_review.py path/to/notes --format json
-python3 tools/weekly_review.py path/to/notes --go --output weekly-review-summary.md
+khudi run weekly-review ~/notes
+khudi run weekly-review ~/notes --go --output review.md
 ```
 
-Customise any skill safely in `~/.khudi/profiles/<name>/brain/skills/<skill>/SKILL.md` so upstream `khudi layer update` never overwrites your edits.
+A task is any line like `- [ ] Call the plumber (2026-05-01)`. One with a date 14 or more days old counts as forgotten. Change that with `--stale-days`.
 
-## Fork & Share With Friends in 2 Minutes
+## What is in here
 
-1. Fork this repository on GitHub and clone it locally.
-2. Rename `name`, `description`, and `author` in `pack.toml`.
-3. Edit `skills/` (and optional `tools/` + `tests/`) for your own workflow.
-4. Check for private leaks before pushing: `khudi lint --dir . --leaks-only`.
-5. Push to GitHub and share one command with friends: `khudi layer add <you>/<repo>`.
-
-## Test & Leak Check
-
-```bash
-python3 -m unittest discover -s tests -v
-khudi lint --dir . --leaks-only
+```text
+layer.toml                       name, description, programs it needs
+skills/weekly-review/SKILL.md    for the AI: why, limits, how, what to hand back
+tools/weekly_review.py           the part that must be exact
+tests/test_weekly_review.py      proof that it works
 ```
+
+A skill alone can tell an AI to look for old tasks. It will read some files, miss others, and sound sure of itself. The tool counts them the same way every time. That is why a layer holds both.
+
+## Make your own
+
+You do not need to copy this one. Run `khudi layer new my-layer`, or ask your AI: *"Turn this into a layer I can share."* The whole story is in [Make and share a layer](https://dsqstudio.github.io/khudi/05-layers.html).
+
+## Without Khudi
+
+Copy `skills/weekly-review/` into your AI app's skills folder, and run `python3 tools/weekly_review.py ~/notes`.
+
+Made by [dsq.studio](https://dsq.studio). [MPL-2.0](LICENSE).

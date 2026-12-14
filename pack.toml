@@ -1,8 +1,0 @@
-[layer]
-name = "weekly-review"
-version = "0.1.0"
-description = "Compartmentalised weekly review layer combining a focused skill with a deterministic Markdown task CLI."
-author = "dsq.studio"
-
-[requires]
-bins = ["python3"]

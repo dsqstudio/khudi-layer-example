@@ -1,0 +1,7 @@
+[layer]
+name = "weekly-review"
+version = "0.2.0"
+description = "Finds open and forgotten tasks in your Markdown notes, and helps you decide what to do with each."
+
+[requires.bins]
+python3 = "python3"
