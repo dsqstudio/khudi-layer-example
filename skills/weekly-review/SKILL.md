@@ -17,7 +17,7 @@ The usual AI mistake is to read a few files, miss the rest, and present a confid
 
 - Run the tool first. Never list or count tasks from memory or from reading files yourself.
 - Never change, tick off, or delete a task in the user's notes unless they say so for that task.
-- Do not write a report file until the user agrees on where. `--go` writes it.
+- Do not save a report until the user agrees. `--go` saves it in their own private folder, which `khudi layer data weekly-review` shows. Nothing of theirs is ever saved in this layer.
 - Show at most seven forgotten tasks at a time, oldest first. Say how many more there are.
 - "Forgotten" means an open task whose own date is 14 or more days old. A task without a date is open, not forgotten: say how many have none.
 - Letting go is a good result. Never sound disappointed.
@@ -26,7 +26,7 @@ The usual AI mistake is to read a few files, miss the rest, and present a confid
 
 ```bash
 khudi run weekly-review <folder-or-file> --format json
-khudi run weekly-review <folder-or-file> --go --output <file>   # after the user agrees
+khudi run weekly-review <folder-or-file> --go   # after the user agrees
 ```
 
 Without Khudi, use `python3 tools/weekly_review.py` from this layer's folder. Ask which folder holds their notes if you do not know. `--stale-days 30` changes what counts as forgotten.
@@ -46,4 +46,4 @@ Then go through their answers and make only the changes they gave you.
 
 ## If Khudi is installed
 
-Follow the user's rules in `<khudi-context>`: their week may start on Sunday, or they may hate numbered lists. When they correct how this works, log it with `khudi remember`.
+Follow the user's rules in `<khudi-context>`. They beat anything written here: their week may start on Sunday, or they may hate numbered lists. When they correct how this works, log it with `khudi remember`.

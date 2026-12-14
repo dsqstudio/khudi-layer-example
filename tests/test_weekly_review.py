@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -11,12 +12,13 @@ from pathlib import Path
 TOOL_PATH = Path(__file__).resolve().parent.parent / "tools" / "weekly_review.py"
 
 
-def _run_tool(*args: str) -> subprocess.CompletedProcess[str]:
+def _run_tool(*args: str, private: str = "") -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(TOOL_PATH), *args],
         capture_output=True,
         text=True,
         check=False,
+        env={**os.environ, "KHUDI_LAYER_DATA": private},
     )
 
 
@@ -73,6 +75,13 @@ class TestWeeklyReviewCLI(unittest.TestCase):
             report = out_file.read_text(encoding="utf-8")
             self.assertIn("# Weekly Review (2026-01-30)", report)
             self.assertIn("Renew domain", report)
+
+    def test_reports_go_to_the_private_folder(self) -> None:
+        with tempfile.TemporaryDirectory() as notes, tempfile.TemporaryDirectory() as private:
+            (Path(notes) / "tasks.md").write_text("- [ ] Renew domain (2026-01-01)\n", encoding="utf-8")
+            self.assertEqual(_run_tool(notes, "--today", "2026-01-30", "--go", private=private).returncode, 0)
+            self.assertTrue((Path(private) / "weekly-review-2026-01-30.md").is_file())
+            self.assertEqual([p.name for p in Path(notes).iterdir()], ["tasks.md"])
 
     def test_missing_path_and_bad_args_exit_codes(self) -> None:
         missing = _run_tool("/nonexistent/path/for/weekly_review")

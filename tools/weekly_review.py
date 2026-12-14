@@ -58,7 +58,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--go",
         action="store_true",
-        help="Write the Markdown summary report to --output (or weekly-review-summary.md in target).",
+        help="Save the report to --output, or to this layer's private folder, or next to the notes without Khudi.",
     )
     return parser.parse_args(argv)
 
@@ -225,7 +225,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: failed to scan {target}: {exc}", file=sys.stderr)
         return 1
 
-    default_out = (target.parent if target.is_file() else target) / "weekly-review-summary.md"
+    # `khudi run` sets KHUDI_LAYER_DATA to a private folder in the user's brain, so reports never end up in this layer.
+    private = os.environ.get("KHUDI_LAYER_DATA")
+    folder = Path(private) if private else (target.parent if target.is_file() else target)
+    default_out = folder / f"weekly-review-{summary['today']}.md"
     out_path = Path(args.output).expanduser().resolve() if args.output else default_out
 
     write_note: str | None = None
