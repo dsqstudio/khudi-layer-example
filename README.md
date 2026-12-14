@@ -34,6 +34,14 @@ python3 tools/weekly_review.py path/to/notes --go --output weekly-review-summary
 
 Customise any skill safely in `~/.khudi/profiles/<name>/brain/skills/<skill>/SKILL.md` so upstream `khudi layer update` never overwrites your edits.
 
+## Fork & Share With Friends in 2 Minutes
+
+1. Fork this repository on GitHub and clone it locally.
+2. Rename `name`, `description`, and `author` in `pack.toml`.
+3. Edit `skills/` (and optional `tools/` + `tests/`) for your own workflow.
+4. Check for private leaks before pushing: `khudi lint --dir . --leaks-only`.
+5. Push to GitHub and share one command with friends: `khudi layer add <you>/<repo>`.
+
 ## Test & Leak Check
 
 ```bash
