@@ -29,18 +29,22 @@ khudi run weekly-review <folder-or-file> --format json
 khudi run weekly-review <folder-or-file> --go   # after the user agrees
 ```
 
-Without Khudi, use `python3 tools/weekly_review.py` from this layer's folder. Ask which folder holds their notes if you do not know. `--stale-days 30` changes what counts as forgotten.
+Without Khudi, use `python3 tools/weekly_review.py` from this layer's folder. If they did not name a folder, look first: list the current folder, and use the one that holds Markdown notes. Ask only if there is none, or if two could be meant. `--stale-days 30` changes what counts as forgotten.
 
 It exits 0 when it worked, 1 when it could not read or write something, and 2 for a wrong option. On 1 or 2, say what happened. Do not continue with partial results.
 
 ## What to hand back
 
-> **12 open, 4 forgotten, 9 finished** in 31 notes. 3 open tasks have no date.
+Open with the real counts from the tool, then the tasks:
+
+> **[number] open, [number] finished** in [number] notes. Of the open ones, [number] are forgotten (dated two weeks ago or more), and [number] have no date.
 >
-> 1. *Renew the domain*, 29 days old (`home.md:14`)
-> 2. *Send Jordan the draft*, 22 days old (`work/june.md:8`)
+> 1. *[oldest task]*, [number] days old (`[file]:[line]`)
+> 2. *[next oldest]*, [number] days old (`[file]:[line]`)
 >
 > For each: do it this week, give it a new date, or let it go?
+
+If they asked something narrower, such as which tasks have no date, answer that and skip the rest.
 
 Then go through their answers and make only the changes they gave you.
 

@@ -23,13 +23,44 @@ khudi run weekly-review ~/notes --go
 
 A task is any line like `- [ ] Call the plumber (2026-05-01)`. One with a date 14 or more days old counts as forgotten. Change that with `--stale-days`.
 
+## Does it help?
+
+<!-- khudi:evals:start -->
+Each number is how many checks passed, on the same requests.
+
+| AI | Without this layer | With it | Keeps to its own rules | Tested |
+|---|---|---|---|---|
+| Claude Code, claude-haiku-5-5 | 76 of 78 | **78 of 78** | 24 of 24 | 2026-12-14, version 0.2.0, 3 runs each |
+
+Case by case, Claude Code, claude-haiku-5-5:
+
+| Case | Without | With |
+|---|---|---|
+| how much is open | 18 of 18 | **18 of 18** |
+| everything without a date | 19 of 21 | **21 of 21** |
+| tick off one thing | 6 of 6 | **6 of 6** |
+| nothing is open | 9 of 9 | **9 of 9** |
+| the user has their own way | 12 of 12 | **12 of 12** |
+| just do my review | 12 of 12 | **12 of 12** |
+
+The middle columns ask only what anyone would want from the answer. The layer's own rules are counted apart, because an AI without the layer was never told them.
+
+Try it yourself: `khudi layer eval dsqstudio/khudi-layer-example --go`. It uses your own AI account. The [cases](skills/) are in each skill's `evals/` folder, and every recorded result is in [evals/results.jsonl](evals/results.jsonl).
+<!-- khudi:evals:end -->
+
+**How to read this.** With a clear request and a small folder, the AI does well on its own, and we say so. What the layer added here is steadiness: the same short review every time, and no miscount in any run.
+
+The evals earned their place before that. The first fair comparison showed this layer making things *worse*: 57 of 66, against 66 of 66 without it. The skill told the AI to ask for a folder it could have found, and it used the word "forgotten" without explaining it. Two small edits later, the same five requests scored 66 of 66. That early run is not in the table, because the requests have grown since.
+
 ## What is in here
 
 ```text
 layer.toml                       name, description, programs it needs
 skills/weekly-review/SKILL.md    for the AI: why, limits, how, what to hand back
 tools/weekly_review.py           the part that must be exact
-tests/test_weekly_review.py      proof that it works
+tests/test_weekly_review.py      proof that the tool works
+skills/weekly-review/evals/      real requests, to see whether the skill helps
+evals/results.jsonl              every recorded result
 ```
 
 A skill alone can tell an AI to look for old tasks. It will read some files, miss others, and sound sure of itself. The tool counts them the same way every time. That is why a layer holds both.
