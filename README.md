@@ -61,9 +61,9 @@ khudi test dsqstudio/khudi-layer-example --go --app claude --model claude-haiku-
 ```
 <!-- khudi:evals:end -->
 
-**How to read this.** This AI already does a weekly review well, and we say so. In one of three rounds it miscounted half a year of notes in two of three answers without the layer, and in the others it got them all right. With the layer, the count was right every time. That is what the tool is for, but it is not enough to call it clear. Try it on your own notes.
+**What this tells you.** The AI in this test already handles a weekly review well, so the layer makes no clear difference overall. Its tool earns its place on longer notes. In an earlier round, the same AI miscounted half a year of notes in two of its three answers without the layer, and got them right with it. Three answers are too few to be sure, so try it on your own notes.
 
-**The tests earned their place all the same.** The first fair one, with an earlier version and fewer requests, showed this layer making things *worse*: 57 of 66 checks, against 66 of 66 without it. The skill told the AI to ask for a folder it could have found, and used the word "forgotten" without explaining it. A later one showed that the AI sometimes never opened the skill at all, because its description did not say that it could tick something off or count. Each time, two or three sentences fixed it. Those early runs are not in the table, because the requests have changed since.
+The tests have been more useful for improving the layer than for praising it. An early version made the AI worse, because the skill told it to ask for a folder it could have found, and never explained what it meant by "forgotten". Later, a test showed that the AI sometimes didn't open the skill at all, because the description left out half of what it can do. Each of those took a couple of sentences to fix. (Those first rounds used fewer requests, so they aren't in the table.)
 
 ## What is in here
 
